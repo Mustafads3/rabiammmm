@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İnatçı Hanımefendi</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(45deg, #ff9ad5, #c77dff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+}
+
+/* Arka plan animasyon */
+.background {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        url("https://i.imgur.com/8QZ7Z9O.png");
+    background-size: 100px;
+    animation: moveBg 20s linear infinite;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    from { transform: rotate(0deg) translate(-25%, -25%); }
+    to { transform: rotate(360deg) translate(-25%, -25%); }
+}
+
+.container {
+    padding: 20px;
+    max-width: 90%;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background-color: #ff4db8;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff1a8c;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container" id="content">
+    <h1>Hoşgeldiniz İnatçı Hanımefendi</h1>
+    <button onclick="step2()">Hoşbulduk</button>
+</div>
+
+<script>
+let noClickCount = 0;
+
+function step2() {
+    document.getElementById("content").innerHTML = `
+    <p>Bana vermiş olduğun 2 şansı heba ettim ama şuanki verdiğin ilk ve son şansım benim için o kadar değerliki anlatamam ve sana güvenimi kazandırmak için elimden gelenin fazlasını yapacağım, ama önce.....</p>
+    <button onclick="step3()">ama önce evet devam etseneee</button>
+    `;
+}
+
+function step3() {
+    document.getElementById("content").innerHTML = `
+    <p>Güç Erkeğe Güzellik ise Kadına verilmiştir ama her güç elbet bir güzele yenilmiştir bende sana yenildim benimle çıkarmısınız inatçı keçim?</p>
+    <button id="yesBtn" onclick="finalStep()">Evet</button>
+    <button id="noBtn" onclick="growYes()">Hayır</button>
+    `;
+}
+
+function growYes() {
+    noClickCount++;
+    let yesBtn = document.getElementById("yesBtn");
+    let size = 18 + (noClickCount * 10);
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (15 + noClickCount * 5) + "px";
+
+    if (noClickCount >= 10) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100vw";
+        yesBtn.style.height = "100vh";
+        yesBtn.style.fontSize = "50px";
+    }
+}
+
+function finalStep() {
+    document.getElementById("content").innerHTML = `
+    <h2>5 saniye bekle lütfen...</h2>
+    `;
+
+    setTimeout(function() {
+        window.location.href = "https://youtube.com/shorts/N8jzU2vfw64";
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
